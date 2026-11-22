@@ -12,7 +12,7 @@ describe('SqlScopeAnalyzer - Column Hover Information Box', () => {
 
   beforeAll(async () => {
     indexer = new WorkspaceIndexer();
-    const playgroundDir = path.resolve(__dirname, '../../../../../playground/jaffle_prism');
+    const playgroundDir = path.resolve(__dirname, '../../../../../playground/prism_playground');
     await indexer.indexWorkspaceFolder(playgroundDir);
     analyzer = new SqlScopeAnalyzer(indexer);
   });

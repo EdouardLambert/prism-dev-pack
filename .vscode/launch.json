@@ -8,7 +8,7 @@
       "args": [
         "--extensionDevelopmentPath=${workspaceFolder}/packages/sql-prism",
         "--extensionDevelopmentPath=${workspaceFolder}/packages/dbt-prism",
-        "${workspaceFolder}/playground/jaffle_prism"
+        "${workspaceFolder}/playground/prism_playground"
       ],
       "outFiles": [
         "${workspaceFolder}/packages/sql-prism/dist/**/*.js",
@@ -22,7 +22,7 @@
       "request": "launch",
       "args": [
         "--extensionDevelopmentPath=${workspaceFolder}/packages/sql-prism",
-        "${workspaceFolder}/playground/jaffle_prism"
+        "${workspaceFolder}/playground/prism_playground"
       ],
       "outFiles": [
         "${workspaceFolder}/packages/sql-prism/dist/**/*.js"
@@ -35,7 +35,7 @@
       "request": "launch",
       "args": [
         "--extensionDevelopmentPath=${workspaceFolder}/packages/dbt-prism",
-        "${workspaceFolder}/playground/jaffle_prism"
+        "${workspaceFolder}/playground/prism_playground"
       ],
       "outFiles": [
         "${workspaceFolder}/packages/dbt-prism/dist/**/*.js"

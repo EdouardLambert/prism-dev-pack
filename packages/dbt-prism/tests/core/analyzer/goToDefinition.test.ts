@@ -13,7 +13,7 @@ describe('SqlScopeAnalyzer - Go to Definition (Ctrl+Click)', () => {
 
   beforeAll(async () => {
     indexer = new WorkspaceIndexer();
-    playgroundDir = path.resolve(__dirname, '../../../../../playground/jaffle_prism');
+    playgroundDir = path.resolve(__dirname, '../../../../../playground/prism_playground');
     await indexer.indexWorkspaceFolder(playgroundDir);
     analyzer = new SqlScopeAnalyzer(indexer);
   });

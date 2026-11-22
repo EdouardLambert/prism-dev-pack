@@ -6,4 +6,4 @@ select
     order_status,
     amount_cents / 100.0 as amount_usd,
     ordered_at
-from raw.orders
+from {{ ref('raw_orders') }}

@@ -2,7 +2,8 @@ SELECT
     customer_id,
     customer_name,
     customer_segment,
-    country
+    country,
+    to_json(struct_pack(country := country, segment := customer_segment)) AS details
 
 FROM (
     VALUES

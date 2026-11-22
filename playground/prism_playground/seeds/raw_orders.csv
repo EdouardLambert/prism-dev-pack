@@ -1,0 +1,5 @@
+order_id,customer_id,order_status,amount_cents,ordered_at
+1001,1,placed,2500,2025-04-01 10:15:00
+1002,2,shipped,4999,2025-04-02 11:30:00
+1003,1,returned,1200,2025-04-03 14:45:00
+1004,3,placed,7500,2025-04-04 09:00:00

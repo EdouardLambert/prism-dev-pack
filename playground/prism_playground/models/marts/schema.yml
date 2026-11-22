@@ -9,6 +9,9 @@ models:
         data_tests:
           - unique
           - not_null
+      - name: details
+        data_type: JSON
+        description: "Customer details as JSON"
   
   - name: dim_products
     description: "A starter dbt model"
@@ -19,7 +22,7 @@ models:
           - unique
           - not_null
     
-  - name: dim_promotions
+  - name: dim_promotion
     description: "A starter dbt model"
     columns:
       - name: promotion_id
@@ -36,3 +39,9 @@ models:
         data_tests:
           - unique
           - not_null
+      - name: shipping_date
+        data_type: DATE
+        description: "Estimated shipping date, two days after the order date"
+
+  - name: orders_enriched
+    description: "Order facts enriched with customer, product, and promotion details"

@@ -7,18 +7,18 @@ import { SqlScopeAnalyzer } from '../../../src/core/analyzer/sqlScopeAnalyzer.js
 import { parseDbtSchemaYaml } from '../../../src/core/indexer/schemaYamlParser.js';
 import { extractCursor } from '../../helpers/cursorTestHarness.js';
 
-describe('WorkspaceIndexer - Integration with playground/jaffle_prism', () => {
+describe('WorkspaceIndexer - Integration with playground/prism_playground', () => {
   let indexer: WorkspaceIndexer;
   let analyzer: SqlScopeAnalyzer;
 
   beforeAll(async () => {
     indexer = new WorkspaceIndexer();
-    const playgroundDir = path.resolve(__dirname, '../../../../../playground/jaffle_prism');
+    const playgroundDir = path.resolve(__dirname, '../../../../../playground/prism_playground');
     await indexer.indexWorkspaceFolder(playgroundDir);
     analyzer = new SqlScopeAnalyzer(indexer);
   });
 
-  it('indexes all dbt models from playground/jaffle_prism with their materializations', () => {
+  it('indexes all dbt models from playground/prism_playground with their materializations', () => {
     expect(indexer.getModel('stg_customers')?.materialized).toBe('view');
     expect(indexer.getModel('customers')?.materialized).toBe('table');
   });

@@ -1,4 +1,4 @@
-jaffle_prism:
+prism_playground:
   target: dev
   outputs:
     dev:

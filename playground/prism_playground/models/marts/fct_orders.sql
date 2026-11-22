@@ -1,4 +1,6 @@
-SELECT *
+SELECT
+    orders.*,
+    (orders.order_date::DATE + INTERVAL '2 days')::DATE AS shipping_date
 FROM (
     VALUES
     (1001, 1, 1, 1, '2026-01-05', 2, 41.98),

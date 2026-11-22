@@ -1,0 +1,4 @@
+customer_id,email,first_name,last_name,signup_date,is_admin
+1,alice@example.com,Alice,Martin,2025-01-15,false
+2,bob@example.com,Bob,Durand,2025-02-20,false
+3,claire@example.com,Claire,Petit,2025-03-08,true
