@@ -3,7 +3,7 @@
   "displayName": "ZIP Prism",
   "icon": "assets/icon.png",
   "description": "Inspect, search, and preview files inside ZIP archives directly in VS Code without extracting them.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "elambert",
   "license": "MIT",
   "engines": {
@@ -33,6 +33,16 @@
     "onFileSystem:zip-prism"
   ],
   "contributes": {
+    "configuration": {
+      "title": "ZIP Prism",
+      "properties": {
+        "zipPrism.tree.expandSubfoldersByDefault": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically expand all folders and subfolders in the archive tree when opening a ZIP file."
+        }
+      }
+    },
     "customEditors": [
       {
         "viewType": "zipPrism.viewer",

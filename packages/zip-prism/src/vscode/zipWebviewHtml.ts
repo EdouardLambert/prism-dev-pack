@@ -532,20 +532,38 @@ export function buildZipWebviewHtml(archiveDisplayName: string): string {
       }
     });
 
+    function collectAllFolderPaths(nodes, targetSet) {
+      for (const node of nodes) {
+        if (node.isDirectory) {
+          targetSet.add(node.path);
+          collectAllFolderPaths(node.children, targetSet);
+        }
+      }
+    }
+
+    function applyDefaultExpansion(expandSubfolders) {
+      state.expanded.clear();
+      if (expandSubfolders) {
+        collectAllFolderPaths(state.tree, state.expanded);
+      } else if (state.tree.length <= 5) {
+        for (const root of state.tree) {
+          if (root.isDirectory) state.expanded.add(root.path);
+        }
+      }
+    }
+
     window.addEventListener('message', (event) => {
       const msg = event.data;
       if (msg.type === 'init') {
         state.tree = msg.tree;
-        // Auto-expand top-level folders if there are few of them
-        if (state.tree.length <= 5) {
-          for (const root of state.tree) {
-            if (root.isDirectory) state.expanded.add(root.path);
-          }
-        }
+        applyDefaultExpansion(Boolean(msg.expandSubfoldersByDefault));
         statsEl.textContent =
           msg.fileCount + ' files • ' +
           formatBytes(msg.totalUncompressed) + ' (' +
           formatBytes(msg.totalCompressed) + ' compressed)';
+        renderSidebar();
+      } else if (msg.type === 'configChanged') {
+        applyDefaultExpansion(Boolean(msg.expandSubfoldersByDefault));
         renderSidebar();
       } else if (msg.type === 'preview') {
         renderPreview(msg.preview);

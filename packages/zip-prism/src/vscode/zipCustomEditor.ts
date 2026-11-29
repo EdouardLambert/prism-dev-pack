@@ -26,6 +26,12 @@ type WebviewInboundMessage =
   | { type: 'searchContent'; query: string }
   | { type: 'copyText'; text: string };
 
+function getExpandSubfoldersByDefault(): boolean {
+  return vscode.workspace
+    .getConfiguration('zipPrism')
+    .get<boolean>('tree.expandSubfoldersByDefault', false);
+}
+
 export class ZipCustomEditorProvider
   implements vscode.CustomReadonlyEditorProvider<ZipArchiveDocument>
 {
@@ -62,6 +68,7 @@ export class ZipCustomEditorProvider
                 fileCount: fileEntries.length,
                 totalUncompressed,
                 totalCompressed,
+                expandSubfoldersByDefault: getExpandSubfoldersByDefault(),
               });
               break;
             }
@@ -105,8 +112,18 @@ export class ZipCustomEditorProvider
       }
     );
 
+    const configListener = vscode.workspace.onDidChangeConfiguration((event) => {
+      if (event.affectsConfiguration('zipPrism.tree.expandSubfoldersByDefault')) {
+        void webviewPanel.webview.postMessage({
+          type: 'configChanged',
+          expandSubfoldersByDefault: getExpandSubfoldersByDefault(),
+        });
+      }
+    });
+
     webviewPanel.onDidDispose(() => {
       listener.dispose();
+      configListener.dispose();
     });
   }
 
