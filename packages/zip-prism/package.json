@@ -3,7 +3,7 @@
   "displayName": "ZIP Prism",
   "icon": "assets/icon.png",
   "description": "Inspect, search, and preview files inside ZIP archives directly in VS Code without extracting them.",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "publisher": "elambert",
   "license": "MIT",
   "engines": {

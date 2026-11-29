@@ -47,6 +47,7 @@ describe('dataTypePalette & svgBadges - Granular Subtype Icons & Styling', () =>
   it('distinguishes textual, char, uuid, and binary subtypes', () => {
     expect(classifyDataTypeIconKind('VARCHAR')).toBe('text');
     expect(classifyDataTypeIconKind('CHAR(2)')).toBe('char');
+    expect(getDataTypeShortGlyph('CHAR')).toBe('A');
     expect(classifyDataTypeIconKind('UUID')).toBe('uuid');
     expect(classifyDataTypeIconKind('BYTEA')).toBe('binary');
   });

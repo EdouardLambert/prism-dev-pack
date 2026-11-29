@@ -83,7 +83,7 @@ export function classifyDataTypeIconKind(rawType: string): DataTypeIconKind {
     return 'money';
   }
 
-  // 2. Textual & Binary subtypes: text (abc) | char ("a") | uuid (key) | binary (01)
+  // 2. Textual & Binary subtypes: text (abc) | char (A) | uuid (key) | binary (01)
   if (/^(CHAR|CHARACTER|NCHAR|BPCHAR)$/.test(normalized)) {
     return 'char';
   }
@@ -212,7 +212,7 @@ export function getDataTypeShortGlyph(dataType: string | undefined): string {
     case 'text':
       return 'abc';
     case 'char':
-      return '"a"';
+      return 'A';
     case 'uuid':
       return 'key';
     case 'binary':

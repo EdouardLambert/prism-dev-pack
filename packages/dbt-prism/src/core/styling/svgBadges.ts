@@ -250,7 +250,7 @@ function renderVectorTypeGlyph(
     case 'text':
       return `<text x="13" y="14.2" text-anchor="middle" fill="${color}" font-family="Consolas, monospace" font-size="9" font-weight="800">abc</text>`;
     case 'char':
-      return `<text x="13" y="14.2" text-anchor="middle" fill="${color}" font-family="Consolas, monospace" font-size="9" font-weight="800">&quot;a&quot;</text>`;
+      return `<text x="13" y="14.2" text-anchor="middle" fill="${color}" font-family="Consolas, monospace" font-size="10.5" font-weight="800">A</text>`;
     case 'uuid':
       return `<g fill="none" stroke="${color}" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="9.5" cy="11" r="2.8"/>
